@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="static/plugins/bootstrap/css/bootstrap.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .login-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            animation: slideUp 0.4s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .login-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .checkbox label {
+            padding-left: 5px;
+            color: #666;
+            cursor: pointer;
+        }
+        .checkbox input[type="checkbox"] {
+            margin-top: 2px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        .spinner {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .footer-links {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-links span {
+            margin: 0 10px;
+            color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-5">
+                <div class="login-card">
+                    <h2 class="login-title">用户登录</h2>
+                    <form id="loginForm" class="form-horizontal" novalidate>
+                        <div class="form-group">
+                            <label for="username" class="sr-only">用户名</label>
+                            <div class="input-group">
+                                <span class="input-group-addon" style="background: #f8f9fa; border-right: none; border-radius: 8px 0 0 8px;">
+                                    <i class="glyphicon glyphicon-user"></i>
+                                </span>
+                                <input type="text" class="form-control" id="username" name="username" placeholder="请输入用户名" required>
+                            </div>
+                            <div class="error-message" id="usernameError">请输入用户名</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password" class="sr-only">密码</label>
+                            <div class="input-group">
+                                <span class="input-group-addon" style="background: #f8f9fa; border-right: none; border-radius: 8px 0 0 8px;">
+                                    <i class="glyphicon glyphicon-lock"></i>
+                                </span>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="请输入密码" required>
+                            </div>
+                            <div class="error-message" id="passwordError">请输入密码</div>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox" id="rememberMe" name="remember"> 记住我
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <button type="submit" class="btn btn-primary" id="loginBtn">
+                                <span>登录</span>
+                                <span class="spinner"></span>
+                            </button>
+                        </div>
+                        <div class="footer-links">
+                            <a href="#">忘记密码?</a><span>|</span><a href="#">注册新账号</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const loginBtn = document.getElementById('loginBtn');
+            const spinner = loginBtn.querySelector('.spinner');
+
+            let isValid = true;
+
+            if (!username.value.trim()) {
+                document.getElementById('usernameError').style.display = 'block';
+                username.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('usernameError').style.display = 'none';
+                username.classList.remove('is-invalid');
+            }
+
+            if (!password.value.trim()) {
+                document.getElementById('passwordError').style.display = 'block';
+                password.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                document.getElementById('passwordError').style.display = 'none';
+                password.classList.remove('is-invalid');
+            }
+
+            if (isValid) {
+                loginBtn.disabled = true;
+                spinner.style.display = 'inline-block';
+                loginBtn.querySelector('span:first-child').textContent = '登录中...';
+
+                setTimeout(() => {
+                    loginBtn.disabled = false;
+                    spinner.style.display = 'none';
+                    loginBtn.querySelector('span:first-child').textContent = '登录';
+                }, 2000);
+            }
+        });
+
+        document.getElementById('username').addEventListener('input', function() {
+            document.getElementById('usernameError').style.display = 'none';
+            this.classList.remove('is-invalid');
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            document.getElementById('passwordError').style.display = 'none';
+            this.classList.remove('is-invalid');
+        });
+    </script>
+</body>
+</html>

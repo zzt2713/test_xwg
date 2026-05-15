@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <!--    <P id="txt">最新Python的web开发全家桶（django+前端+数据库）</P>-->
+<!--    <ul id="list">-->
+<!--    </ul>-->
+    <table>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>age</th>
+        </tr>
+        <tbody id="tab">
+<!--    js动态填充        -->
+        </tbody>
+    </table>
+    <script type="text/javascript">
+        //表格动态生成
+        tbd = document.getElementById('tab');
+        var datas = [{id:1,name:'张三',age:20},{id:2,name:'张三',age:20},{id:3,name:'张三',age:20},{id:4,name:'张三',age:20}];
+
+        for(var j in datas) {
+            var info = datas[j];
+            var tr = document.createElement('tr');
+            for (var i in info) {
+                var td = document.createElement('td');
+                td.innerText = info[i];
+                tr.appendChild(td);
+            }
+             tbd.appendChild(tr);
+        }
+
+
+
+
+        // var li = ["山西","上海","北京"]
+        // for(var i in li){
+        //     var creat = document.createElement("li");
+        //     creat.innerText = li[i];
+        //
+        //     var tag = document.getElementById("list");
+        //     tag.appendChild(creat)
+        // }
+        // function show(){
+       //      //获取标签内容
+       //      var tag = document.getElementById('txt');
+       //      var data = tag.innerText;
+       //
+       //      //动态效果实现
+       //      var cont = data[0]
+       //      var tex = data.substring(1,data.length);
+       //      var f = tex+cont
+       //      tag.innerText = f
+       // }
+       //  setInterval(show,50)
+
+    </script>
+</body>
+</html>

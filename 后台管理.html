@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理</title>
+    <link rel="stylesheet" href="static/plugins/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="static/plugins/font-awesome/css/font-awesome.css">
+    <style>
+        .navbar {
+            border-radius: 0;
+        }
+        .table{
+            margin-top:20px
+        }
+        h4 input{
+             margin-right: 20px;
+        }
+        .ip{
+            margin-left:20px
+        }
+
+    </style>
+</head>
+<body>
+
+    <script src="static/js/jquerymin.js"></script>
+    <script type="text/javascript">
+         function fun()
+        {
+            var i = $("#i").val();
+            var n = $("#n").val();
+            var a = $("#a").val();
+            var newt = $("<th>").text(i);
+            var newn = $("<td>").text(n);
+            var newa = $("<td>").text(a);
+            var news = $("<td>").html(`
+                    <button type="button" class="btn btn-primary btn-xs">编辑信息</button>
+                    <button type="button" class="btn btn-danger btn-xs">删除用户</button>
+                    <button type="button" class="btn btn-info btn-xs">添加权限</button>
+                `);
+            var tr = $("<tr>").append(newt, newn,newa,news);
+            $("#tb").append(tr);
+        }
+        $(function () {
+            $("w").click(function () {
+                $(this).parent().parent().remove();
+            })
+
+        })
+    </script>
+</body>
+</html>

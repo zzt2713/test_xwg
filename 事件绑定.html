@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <input type="text" placeholder="请输入内容" id="txt">
+    <input type="button" value="上传" onclick="fun()">
+    <ul id = but>
+
+
+    </ul>
+
+    <script type="text/javascript">
+        function fun(){
+            var txt_tag=document.getElementById("txt");
+            var v = txt_tag.value;
+            if(v.length>0)
+            {
+                 var tag = document.createElement('li');
+                tag.innerText = v;
+                var ul = document.getElementById('but');
+                ul.appendChild(tag);
+                txt_tag.value = "";
+            }
+            else
+                alert("输入不能为空")
+        }
+    </script>
+</body>
+</html>
